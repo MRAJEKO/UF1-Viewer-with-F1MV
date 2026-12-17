@@ -11,7 +11,7 @@ jobs:
 
         strategy:
             matrix:
-                os: [macos-12, ubuntu-latest, windows-latest]
+                os: [macos-15-intel, ubuntu-latest, windows-latest]
 
         steps:
             - name: Check out Git repository
@@ -34,9 +34,9 @@ jobs:
                   release: ${{ startsWith(github.ref, 'refs/tags/v') }}
 
             - name: Upload a Build Artifact
-              uses: actions/upload-artifact@v3.1.1
+              uses: actions/upload-artifact@v6
               with:
-                  name: build
+                  name: build-${{ matrix.os }}
                   path: |
                       out/win-unpacked
                       out/linux-unpacked
